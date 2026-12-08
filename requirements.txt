@@ -1,0 +1,8 @@
+flask>=3.0
+flask-sock>=0.7
+websockets>=13
+sherpa-onnx>=2.0
+sounddevice>=0.4.6
+numpy>=1.26
+soundfile>=0.12
+piper-tts>=1.2

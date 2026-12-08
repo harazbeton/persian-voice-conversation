@@ -1,0 +1,154 @@
+{
+  "active_model": "openrouter/free",
+  "fallback_chain": [
+    "gemini-3.5-flash-lite",
+    "auto",
+    "openrouter/free"
+  ],
+  "gateway": {
+    "rewrite_prompts": false,
+    "category": "general"
+  },
+  "history": {
+    "keep_turns": 6
+  },
+  "models": [
+    {
+      "id": "openrouter/free",
+      "provider": "openrouter",
+      "label": "openrouter/free"
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "provider": "p1796220413",
+      "label": "Gemini 3.5 Flash Lite"
+    },
+    {
+      "id": "auto",
+      "provider": "freellmapi",
+      "label": "Auto (router) — freellmapi"
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "provider": "freellmapi",
+      "label": "DeepSeek V4 Flash — freellmapi"
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "provider": "freellmapi",
+      "label": "Gemini 3.5 Flash — freellmapi"
+    },
+    {
+      "id": "qwen3.8-flash",
+      "provider": "freellmapi",
+      "label": "Qwen 3.8 Flash — freellmapi"
+    },
+    {
+      "id": "gpt-oss-120b",
+      "provider": "freellmapi",
+      "label": "GPT-OSS 120B — freellmapi"
+    },
+    {
+      "id": "local-claude",
+      "provider": "local",
+      "label": "Local Claude (alishahryar1)",
+      "type": "local",
+      "base_url": "http://127.0.0.1:8082/v1",
+      "key_env": "",
+      "capabilities": ["chat"]
+    }
+  ],
+  "providers": [
+    {
+      "base_url": "https://openrouter.ai/api/v1",
+      "id": "openrouter",
+      "key_env": "OPENROUTER_API_KEY",
+      "name": "OpenRouter",
+      "type": "api",
+      "capabilities": [
+        "chat"
+      ]
+    },
+    {
+      "base_url": "http://localhost:11434/v1",
+      "id": "ollama",
+      "key_env": "",
+      "name": "Ollama (لوکال)",
+      "type": "local",
+      "capabilities": [
+        "chat"
+      ]
+    },
+    {
+      "id": "p1796220413",
+      "name": "GEMINI",
+      "type": "api",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "key_env": "GEMINI_API_KEY",
+      "capabilities": [
+        "chat",
+        "stt",
+        "tts",
+        "live"
+      ]
+    },
+    {
+      "id": "freellmapi",
+      "name": "FreeLLMAPI (local)",
+      "type": "api",
+      "base_url": "http://127.0.0.1:31415/v1",
+      "key_env": "FREELMAPI_API_KEY",
+      "capabilities": [
+        "chat"
+      ]
+    },
+    {
+      "id": "local-claude",
+      "name": "Local Claude (alishahryar1)",
+      "type": "local",
+      "base_url": "http://127.0.0.1:8082/v1",
+      "key_env": "",
+      "capabilities": ["chat"]
+    }
+  ],
+  "stages": {
+    "listen": "local",
+    "brain": "api",
+    "speak": "local"
+  },
+  "stt": {
+    "local_model": "shenava-koochik-1.0"
+  },
+  "stt_api": {
+    "provider": "p1796220413",
+    "model": "gemini-3.5-transcribe",
+    "base_url": "",
+    "fallbacks": []
+  },
+  "system_prompt": "تو یک دستیار صوتی فارسی هستی. جواب‌هایت کوتاه باشد: یکی دو جمله، به فارسی ساده. اگر چیزی را نمی‌دانی، کوتاه بگو نمی‌دانم.",
+  "tts": {
+    "primary": "tinyava",
+    "fallback": "piper"
+  },
+  "tts_api": {
+    "provider": "p1796220413",
+    "model": "gemini-3.1-flash-tts-preview",
+    "base_url": "",
+    "voice": "Kore",
+    "fallbacks": []
+  },
+  "version": 3,
+  "backchannel": {
+    "enabled": true,
+    "delay_ms": 1500,
+    "interval_ms": 2500
+  },
+  "live": {
+    "enabled": true,
+    "provider": "p1796220413",
+    "model": "gemini-3.1-flash-live-preview",
+    "voice": "Kore",
+    "instructions": "",
+    "vad_silence_ms": 500
+  }
+}

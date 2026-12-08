@@ -1,0 +1,37 @@
+# --- Secrets / local config ---
+.env
+.env.*
+!.env.example
+config.json.bak
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Runtime data (personal audio, history, caches) ---
+data/
+models/*
+!models/README.md
+*.log
+server.log
+server.err.log
+
+# --- Generated audio / eval outputs ---
+*.wav
+*.mp3
+out_auto.json
+out_piper.json
+docs/snapshot-v1.zip
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

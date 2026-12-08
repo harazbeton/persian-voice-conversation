@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنظیمات — گفت‌وگوی صوتی</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container wide">
+  <header class="topbar">
+    <div class="title-wrap">
+      <h1>تنظیمات</h1>
+      <p class="muted">برای هر فعالیت جدا انتخاب کن: شنیدن، مغز، گفتن.</p>
+    </div>
+    <a class="back-link" href="/">↩ بازگشت به گفت‌وگو</a>
+  </header>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>وضعیت آماده‌بودن</h2>
+      <span id="overall-chip" class="chip">…</span>
+    </div>
+    <div id="readiness" class="readiness-grid"></div>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>مدل هر فعالیت</h2>
+      <p class="muted">هر کارت یک مرحله است؛ حالت و مدلش را همان‌جا عوض کن.</p>
+    </div>
+
+    <div class="activity-grid">
+      <article class="activity" id="act-listen">
+        <div class="activity-head">
+          <span class="activity-icon">🎧</span>
+          <h3>شنیدن</h3>
+          <span id="listen-chip" class="chip">…</span>
+        </div>
+        <div class="segmented">
+          <label><input type="radio" name="listen-mode" value="local"> لوکال</label>
+          <label><input type="radio" name="listen-mode" value="api"> API</label>
+          <label><input type="radio" name="listen-mode" value="auto"> خودکار</label>
+        </div>
+        <p id="listen-auto-hint" class="hint hidden">اول زنجیرهٔ API را به ترتیب امتحان می‌کند؛ اگر همه خطا دادند، مدل لوکال می‌شنود.</p>
+        <div class="panel" data-panel="listen-local">
+          <p class="muted">مدل Shenava روی همین کامپیوتر اجرا می‌شود؛ نصب و انتخاب مدل فعال در بخش «مدل‌های لوکال» است.</p>
+          <div class="row">
+            <span id="shenava-chip" class="chip">…</span>
+            <span id="listen-local-model" class="muted"></span>
+          </div>
+        </div>
+        <div class="panel" data-panel="listen-api">
+          <div class="field">
+            <label>ارائه‌دهنده</label>
+            <select id="stt-provider"></select>
+          </div>
+          <div class="field">
+            <label>مدل <span id="stt-models-state" class="muted"></span></label>
+            <select id="stt-model"></select>
+            <input id="stt-model-custom" class="hidden" placeholder="شناسهٔ مدل را بنویس">
+            <datalist id="stt-models"></datalist>
+          </div>
+          <div class="field">
+            <label>آدرس (اختیاری)</label>
+            <input id="stt-url" placeholder="خالی = آدرس ارائه‌دهنده">
+          </div>
+          <p id="stt-hint" class="hint"></p>
+        </div>
+        <div class="row">
+          <button id="test-stt" class="small" type="button">🎙 تست شنیدن</button>
+          <span id="stt-test-result" class="muted"></span>
+        </div>
+        <div class="chain-section" data-chain-section="listen">
+          <h4>زنجیرهٔ جایگزینی</h4>
+          <ul id="stt-chain" class="chain"></ul>
+          <p class="muted">به همین ترتیب امتحان می‌شوند؛ لوکال آخرین راه است.</p>
+          <div class="chain-add">
+            <select id="stt-add-provider" aria-label="ارائه‌دهندهٔ جایگزین"></select>
+            <input id="stt-add-model" list="stt-add-models" placeholder="مدل جایگزین">
+            <datalist id="stt-add-models"></datalist>
+            <input id="stt-add-url" placeholder="آدرس (اختیاری)">
+            <button id="stt-add-btn" class="small" type="button">افزودن</button>
+            <span id="stt-add-result" class="muted"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="activity" id="act-brain">
+        <div class="activity-head">
+          <span class="activity-icon">🧠</span>
+          <h3>مغز</h3>
+          <span id="brain-chip" class="chip">…</span>
+        </div>
+        <div class="field">
+          <label>مدل اصلی</label>
+          <select id="brain-model"></select>
+        </div>
+        <p id="brain-provider-note" class="hint"></p>
+        <div class="row">
+          <button id="test-brain" class="small">تست مغز</button>
+          <span id="brain-test-result" class="muted"></span>
+        </div>
+        <h4>زنجیرهٔ جایگزینی</h4>
+        <ul id="fallback-list" class="chain"></ul>
+        <p class="muted">اگر مدل اصلی سهمیه تمام کند یا جواب خالی بدهد، این‌ها به ترتیب امتحان می‌شوند.</p>
+      </article>
+
+      <article class="activity" id="act-speak">
+        <div class="activity-head">
+          <span class="activity-icon">🔊</span>
+          <h3>گفتن</h3>
+          <span id="speak-chip" class="chip">…</span>
+        </div>
+        <div class="segmented">
+          <label><input type="radio" name="speak-mode" value="local"> لوکال</label>
+          <label><input type="radio" name="speak-mode" value="api"> API</label>
+          <label><input type="radio" name="speak-mode" value="auto"> خودکار</label>
+        </div>
+        <p id="speak-auto-hint" class="hint hidden">اول API صدا می‌سازد؛ اگر نشد، صدای لوکالِ ردیف پایانی زنجیره صدا می‌سازد.</p>
+        <div class="panel" data-panel="speak-local">
+          <div class="field">
+            <label>صدای اصلی</label>
+            <select id="tts-primary">
+              <option value="tinyava">tiny-ava v2 (ONNX، محلی)</option>
+              <option value="ava">Ava (طبیعی‌تر، آزمایشی)</option>
+              <option value="piper">Piper (سبک و مطمئن)</option>
+            </select>
+          </div>
+          <p class="muted">نصب موتورها در بخش «مدل‌های لوکال» است.</p>
+          <div class="row">
+            <span id="piper-chip" class="chip">…</span>
+            <span id="ava-chip" class="chip">…</span>
+            <button id="test-ava" class="small" type="button">تست Ava</button>
+          </div>
+          <p id="ava-result" class="muted"></p>
+        </div>
+        <div class="panel" data-panel="speak-api">
+          <div class="field">
+            <label>ارائه‌دهنده</label>
+            <select id="tts-provider"></select>
+          </div>
+          <div class="field">
+            <label>مدل <span id="tts-models-state" class="muted"></span></label>
+            <select id="tts-model"></select>
+            <input id="tts-model-custom" class="hidden" placeholder="شناسهٔ مدل را بنویس">
+            <datalist id="tts-models"></datalist>
+          </div>
+          <div class="field">
+            <label>صدا</label>
+            <input id="tts-voice" list="tts-voices" placeholder="alloy">
+            <datalist id="tts-voices"></datalist>
+          </div>
+          <div class="field">
+            <label>آدرس (اختیاری)</label>
+            <input id="tts-url" placeholder="خالی = آدرس ارائه‌دهنده">
+          </div>
+          <p id="tts-hint" class="hint"></p>
+        </div>
+        <div class="row">
+          <button id="test-tts" class="small" type="button">🔊 تست گفتن</button>
+          <span id="tts-test-result" class="muted"></span>
+        </div>
+        <div class="chain-section" data-chain-section="speak">
+          <h4>زنجیرهٔ جایگزینی</h4>
+          <ul id="tts-chain" class="chain"></ul>
+          <p class="muted">به همین ترتیب امتحان می‌شوند؛ صدای لوکال آخرین راه است.</p>
+          <div class="chain-add">
+            <select id="tts-add-provider" aria-label="ارائه‌دهندهٔ جایگزین"></select>
+            <input id="tts-add-model" list="tts-add-models" placeholder="مدل جایگزین">
+            <datalist id="tts-add-models"></datalist>
+            <input id="tts-add-voice" placeholder="صدا">
+            <input id="tts-add-url" placeholder="آدرس (اختیاری)">
+            <button id="tts-add-btn" class="small" type="button">افزودن</button>
+            <span id="tts-add-result" class="muted"></span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p id="activity-hint" class="hint"></p>
+  </section>
+
+  <section class="card" id="section-live">
+    <div class="section-head">
+      <h2>مکالمهٔ لایو (API)</h2>
+      <p class="muted">تماس پیوستهٔ دوطرفه از طریق WebSocket ارائه‌دهنده؛ فقط API، بدون مدل لوکال.</p>
+    </div>
+    <div class="row">
+      <label class="switch"><input id="live-enabled" type="checkbox"> فعال</label>
+      <span id="live-chip" class="chip">…</span>
+    </div>
+    <div id="live-provider-list" class="provider-list"></div>
+    <div class="grid-2">
+      <div class="field">
+        <label>مدل</label>
+        <input id="live-model" list="live-models" placeholder="gpt-realtime">
+        <datalist id="live-models"></datalist>
+      </div>
+      <div class="field">
+        <label>صدا</label>
+        <input id="live-voice" list="live-voices" placeholder="alloy">
+        <datalist id="live-voices"></datalist>
+      </div>
+    </div>
+    <div class="field">
+      <label>دستور سیستم (اختیاری)</label>
+      <input id="live-instructions" placeholder="خالی = دستور سیستم اصلی">
+    </div>
+    <div class="row">
+      <button id="live-test" class="small" type="button">🔊 تست مکالمهٔ لایو</button>
+      <span id="live-test-result" class="muted"></span>
+    </div>
+    <details class="add-box" id="live-add-box">
+      <summary>افزودن یا جایگزینی ارائه‌دهندهٔ لایو</summary>
+      <div class="grid-2">
+        <div class="field">
+          <label>قالب آماده</label>
+          <select id="live-add-preset"></select>
+        </div>
+        <div class="field">
+          <label>کلید API</label>
+          <input id="live-add-key" type="password" placeholder="کلید تازه (خالی = فقط فعال‌سازی)">
+        </div>
+      </div>
+      <p class="muted">اگر ارائه‌دهندهٔ همین قالب از قبل باشد، کلید تازه جایگزین می‌شود (بدون ساخت تکراری).</p>
+      <button id="live-add-btn" class="small" type="button">افزودن / جایگزینی ارائه‌دهندهٔ لایو</button>
+      <span id="live-add-result" class="muted"></span>
+    </details>
+    <p id="live-hint" class="hint"></p>
+  </section>
+
+  <section class="card" id="section-providers">
+    <div class="section-head">
+      <h2>ارائه‌دهنده‌ها</h2>
+      <p class="muted">هر ارائه‌دهنده کلید و قابلیت‌های خودش را دارد.</p>
+    </div>
+    <div id="provider-list" class="provider-list"></div>
+
+    <details class="add-box">
+      <summary>افزودن ارائه‌دهنده</summary>
+      <div class="grid-2">
+        <div class="field">
+          <label>قالب آماده</label>
+          <select id="preset-select"></select>
+        </div>
+        <div class="field">
+          <label>نام</label>
+          <input id="new-provider-name" placeholder="مثلاً OpenAI">
+        </div>
+        <div class="field">
+          <label>نوع</label>
+          <select id="new-provider-type">
+            <option value="api">API</option>
+            <option value="local">لوکال</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>آدرس</label>
+          <input id="new-provider-url" placeholder="https://api.openai.com/v1">
+        </div>
+        <div class="field">
+          <label>نام متغیر کلید</label>
+          <input id="new-provider-keyenv" placeholder="OPENAI_API_KEY">
+        </div>
+        <div class="field">
+          <label>کلید (اختیاری)</label>
+          <input id="new-provider-key" type="password" placeholder="فقط در .env ذخیره می‌شود">
+        </div>
+      </div>
+      <div class="field">
+        <label>قابلیت‌ها</label>
+        <div id="new-provider-caps" class="caps"></div>
+      </div>
+      <p id="preset-note" class="muted"></p>
+      <button id="add-provider" class="primary">افزودن ارائه‌دهنده</button>
+    </details>
+  </section>
+
+  <section class="card" id="section-models">
+    <div class="section-head">
+      <h2>مدل‌های مغز</h2>
+      <p class="muted">فهرست مدل‌هایی که می‌توانی برای گفت‌وگو انتخاب کنی.</p>
+    </div>
+    <div id="model-list" class="model-list"></div>
+    <div class="grid-2">
+      <div class="field">
+        <label>ارائه‌دهنده</label>
+        <select id="new-model-provider"></select>
+      </div>
+      <div class="field">
+        <label>شناسهٔ مدل</label>
+        <input id="new-model-id" list="new-model-ids" placeholder="مثلاً gpt-4o-mini">
+        <datalist id="new-model-ids"></datalist>
+        <p id="new-model-state" class="muted"></p>
+      </div>
+      <div class="field">
+        <label>برچسب (اختیاری)</label>
+        <input id="new-model-label" placeholder="نام برای نمایش">
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button id="add-model">افزودن مدل</button>
+      </div>
+    </div>
+    <h4>مدل‌های رایگان OpenRouter (بررسی <span id="free-checked"></span>)</h4>
+    <div id="suggested-models" class="suggestions"></div>
+  </section>
+
+  <section class="card" id="section-local">
+    <div class="section-head">
+      <h2>مدل‌های لوکال</h2>
+      <p class="muted">هر مدلی که خواستی دانلود کن؛ فقط یکی از مدل‌های شنیدن هم‌زمان فعال می‌شود.</p>
+      <div class="row">
+        <button id="check-updates" class="small" type="button">بررسی به‌روزرسانی</button>
+        <span id="update-status" class="muted"></span>
+      </div>
+    </div>
+    <div id="local-models" class="local-grid"></div>
+  </section>
+
+  <section class="card" id="section-advanced">
+    <details>
+      <summary>تنظیمات پیشرفته</summary>
+      <div class="field">
+        <label>دستور سیستمی (جواب کوتاه فارسی)</label>
+        <textarea id="system-prompt" rows="3"></textarea>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>دستهٔ درخواست</label>
+          <input id="gateway-category" placeholder="general">
+        </div>
+        <div class="field checkbox">
+          <label><input type="checkbox" id="rewrite-toggle"> بازنویسی پرامپت در گیت‌وی</label>
+        </div>
+      </div>
+      <h4>گزارش تعویض مدل‌ها</h4>
+      <div id="gateway-log" class="log"></div>
+    </details>
+  </section>
+
+  <div class="savebar">
+    <span id="save-state" class="muted">آماده</span>
+    <button id="save-settings" class="primary">ذخیرهٔ تنظیمات</button>
+  </div>
+</div>
+<script src="/static/settings.js"></script>
+</body>
+</html>

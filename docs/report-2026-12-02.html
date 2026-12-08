@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>گزارش پروژهٔ گفت‌وگوی صوتی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f4f6f5;
+        --surface: #ffffff;
+        --surface-2: #eef2f0;
+        --ink: #16211d;
+        --ink-2: #43554d;
+        --ink-3: #6b7d74;
+        --line: #d8e0db;
+        --accent: #0e6b57;
+        --accent-ink: #0a4f40;
+        --accent-soft: #e2efe9;
+        --amber: #9a6a12;
+        --amber-soft: #f7ecd2;
+        --red: #a33327;
+        --red-soft: #f9e6e2;
+        --code-bg: #eef2f0;
+        --shadow: 0 1px 2px rgba(18, 32, 26, .06), 0 8px 24px -12px rgba(18, 32, 26, .18);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101613;
+          --surface: #182019;
+          --surface-2: #1f2a22;
+          --ink: #e9efec;
+          --ink-2: #b3c2ba;
+          --ink-3: #84958b;
+          --line: #2c3a31;
+          --accent: #3ec39f;
+          --accent-ink: #7fd8bd;
+          --accent-soft: #173028;
+          --amber: #e0b45c;
+          --amber-soft: #33290f;
+          --red: #e08a7d;
+          --red-soft: #38201b;
+          --code-bg: #1f2a22;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Vazirmatn", system-ui, Tahoma, sans-serif;
+        font-size: 16px;
+        line-height: 1.9;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- header ---------- */
+      header { padding: 44px 0 8px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 13px; font-weight: 700; color: var(--accent-ink);
+        background: var(--accent-soft); border: 1px solid var(--line);
+        padding: 4px 14px; border-radius: 999px;
+      }
+      .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+      h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; line-height: 1.35; margin: 18px 0 10px; }
+      .lede { font-size: 17.5px; color: var(--ink-2); margin: 0 0 22px; max-width: 62ch; }
+      .meta { display: flex; flex-wrap: wrap; gap: 10px; }
+      .meta span {
+        font-size: 13.5px; color: var(--ink-2);
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 6px 14px;
+      }
+      .meta b { color: var(--ink); font-weight: 700; }
+
+      /* ---------- toc ---------- */
+      nav.toc {
+        position: sticky; top: 0; z-index: 5;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px);
+        margin: 26px -20px 0; padding: 10px 20px;
+        border-bottom: 1px solid var(--line);
+        display: flex; gap: 4px; flex-wrap: wrap;
+      }
+      nav.toc a {
+        color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 500;
+        padding: 8px 12px; border-radius: 8px; min-height: 36px;
+        display: inline-flex; align-items: center;
+      }
+      nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent-ink); background: var(--accent-soft); }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 46px; scroll-margin-top: 76px; }
+      h2 {
+        font-size: 23px; font-weight: 800; margin: 0 0 6px;
+        display: flex; align-items: baseline; gap: 12px;
+      }
+      h2 .num {
+        font-size: 14px; font-weight: 800; color: var(--accent-ink);
+        background: var(--accent-soft); border-radius: 8px;
+        padding: 2px 10px; line-height: 1.7; flex: none;
+      }
+      .sec-sub { color: var(--ink-3); margin: 0 0 18px; font-size: 15px; }
+      h3 { font-size: 17.5px; font-weight: 700; margin: 26px 0 8px; }
+      p { margin: 0 0 12px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .card + .card { margin-top: 14px; }
+      ul.tight { margin: 0; padding-inline-start: 22px; }
+      ul.tight li { margin-bottom: 6px; }
+      ul.tight li:last-child { margin-bottom: 0; }
+      code, .ltr {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        direction: ltr; unicode-bidi: embed;
+      }
+      code {
+        background: var(--code-bg); border-radius: 6px;
+        padding: 1px 7px; font-size: .88em;
+      }
+
+      /* ---------- pipeline ---------- */
+      .pipe { display: flex; flex-direction: column; gap: 0; margin-top: 6px; }
+      .stage {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; box-shadow: var(--shadow);
+        display: flex; gap: 16px; align-items: flex-start;
+      }
+      .stage .ic {
+        flex: none; width: 44px; height: 44px; border-radius: 12px;
+        background: var(--accent-soft); color: var(--accent-ink);
+        display: grid; place-items: center;
+      }
+      .stage .ic svg { width: 24px; height: 24px; }
+      .stage h4 { margin: 0 0 2px; font-size: 16.5px; font-weight: 700; }
+      .stage p { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.8; }
+      .arrow { align-self: center; color: var(--accent); padding: 5px 0; line-height: 0; }
+      .arrow svg { width: 20px; height: 20px; }
+      @media (min-width: 760px) {
+        .pipe { flex-direction: row; align-items: stretch; }
+        .stage { flex: 1; flex-direction: column; gap: 10px; }
+        .arrow { align-self: center; transform: rotate(90deg); padding: 0 2px; }
+      }
+
+      /* ---------- stack table ---------- */
+      .stack { width: 100%; border-collapse: collapse; font-size: 15px; }
+      .stack th, .stack td { text-align: right; padding: 13px 14px; vertical-align: top; }
+      .stack thead th { color: var(--ink-3); font-size: 13.5px; font-weight: 700; border-bottom: 2px solid var(--line); }
+      .stack tbody tr { border-bottom: 1px solid var(--line); }
+      .stack tbody tr:last-child { border-bottom: 0; }
+      .stack td:first-child { font-weight: 700; white-space: nowrap; }
+      .stack td { color: var(--ink-2); }
+      .stack td b { color: var(--ink); }
+      @media (max-width: 640px) {
+        .stack thead { display: none; }
+        .stack, .stack tbody, .stack tr, .stack td { display: block; width: 100%; }
+        .stack tbody tr { padding: 12px 0; }
+        .stack td { padding: 2px 14px; border: 0; }
+        .stack td:first-child { padding-top: 4px; font-size: 16px; }
+      }
+
+      /* ---------- results ---------- */
+      .verdict {
+        display: flex; gap: 14px; align-items: flex-start;
+        background: var(--accent-soft); border: 1px solid var(--line);
+        border-radius: 14px; padding: 16px 20px; margin-bottom: 16px;
+      }
+      .verdict .big { font-size: 26px; font-weight: 800; color: var(--accent-ink); line-height: 1.4; white-space: nowrap; }
+      .verdict p { margin: 0; font-size: 15px; color: var(--ink-2); }
+      .verdict p b { color: var(--ink); }
+      .sent { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: var(--surface); }
+      .sent + .sent { margin-top: 10px; }
+      .sent .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+      .sent .tag { font-size: 12.5px; font-weight: 700; padding: 1px 10px; border-radius: 999px; flex: none; }
+      .tag.ok { background: var(--accent-soft); color: var(--accent-ink); }
+      .tag.warn { background: var(--amber-soft); color: var(--amber); }
+      .sent .said { color: var(--ink-3); font-size: 14px; }
+      .sent .heard { font-weight: 600; }
+      .sent .diff { color: var(--amber); font-weight: 700; }
+      .model-test { display: grid; gap: 10px; }
+      @media (min-width: 700px) { .model-test { grid-template-columns: repeat(3, 1fr); } }
+      .model-test .m { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--surface); }
+      .model-test h4 { margin: 0 0 6px; font-size: 15.5px; }
+      .model-test p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.8; }
+      .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; margin-bottom: 8px; }
+      .badge.main { background: var(--accent-soft); color: var(--accent-ink); }
+      .badge.backup { background: var(--amber-soft); color: var(--amber); }
+      .badge.no { background: var(--red-soft); color: var(--red); }
+
+      /* ---------- decisions ---------- */
+      .decisions { list-style: none; margin: 0; padding: 0; counter-reset: d; }
+      .decisions li {
+        position: relative; padding: 0 52px 22px 0;
+      }
+      .decisions li::before {
+        counter-increment: d; content: counter(d, persian);
+        position: absolute; right: 0; top: 2px;
+        width: 34px; height: 34px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent-ink);
+        font-weight: 800; font-size: 15px;
+        display: grid; place-items: center;
+      }
+      .decisions li::after {
+        content: ""; position: absolute; right: 16.5px; top: 44px; bottom: 2px;
+        width: 1.5px; background: var(--line);
+      }
+      .decisions li:last-child { padding-bottom: 0; }
+      .decisions li:last-child::after { display: none; }
+      .decisions h4 { margin: 0 0 2px; font-size: 16.5px; font-weight: 700; }
+      .decisions p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .decisions .when { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+
+      /* ---------- roadmap ---------- */
+      .steps { list-style: none; margin: 0; padding: 0; }
+      .steps li { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+      .steps li:last-child { border-bottom: 0; padding-bottom: 0; }
+      .steps li:first-child { padding-top: 0; }
+      .st-ic { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; margin-top: 4px; }
+      .st-ic svg { width: 16px; height: 16px; }
+      .st-ic.done { background: var(--accent); color: #fff; }
+      .st-ic.doing { background: var(--amber-soft); color: var(--amber); border: 1.5px dashed var(--amber); }
+      .st-ic.next { background: var(--surface-2); color: var(--ink-3); border: 1.5px solid var(--line); }
+      .steps h4 { margin: 0; font-size: 16px; font-weight: 700; }
+      .steps p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+      .steps .st-state { font-size: 13px; font-weight: 700; }
+      .st-state.done { color: var(--accent-ink); }
+      .st-state.doing { color: var(--amber); }
+      .st-state.next { color: var(--ink-3); }
+
+      /* ---------- improvements ---------- */
+      .imps { display: grid; gap: 12px; }
+      @media (min-width: 700px) { .imps { grid-template-columns: 1fr 1fr; } }
+      .imp { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+      .imp h4 { margin: 0 0 4px; font-size: 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+      .imp .pri { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; flex: none; }
+      .pri.hi { background: var(--red-soft); color: var(--red); }
+      .pri.md { background: var(--amber-soft); color: var(--amber); }
+      .pri.lo { background: var(--surface-2); color: var(--ink-3); }
+      .imp p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--ink-3); font-size: 13.5px; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <span class="kicker"><span class="dot"></span> گزارش وضعیت پروژه</span>
+        <h1>گفت‌وگوی صوتی دوطرفهٔ فارسی</h1>
+        <p class="lede">
+          یک برنامهٔ کوچک پایتون که صدای کاربر را می‌شنود، به یک مدل زبانی می‌سپارد و پاسخ را با صدای طبیعی
+          فارسی می‌خواند؛ سبک و کم‌حجم، با نسخهٔ اول روی کامپیوتر شخصی و چشم‌انداز اجرا روی بردهای کوچک.
+        </p>
+        <div class="meta">
+          <span>تاریخ گزارش: <b>۱۲ آذر ۱۴۰۵</b></span>
+          <span>وضعیت: <b>نسخهٔ اول آمادهٔ اجرا روی رایانهٔ شما</b></span>
+          <span>شامل: <b>گیت‌وی + توکن‌منیجر + تعویض خودکار مدل</b></span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="بخش‌های گزارش">
+        <a href="#v1">نسخهٔ اول</a>
+        <a href="#goal">هدف</a>
+        <a href="#arch">معماری</a>
+        <a href="#stack">استک فنی</a>
+        <a href="#tests">نتایج تست‌ها</a>
+        <a href="#decisions">تصمیمات</a>
+        <a href="#roadmap">نقشهٔ راه</a>
+        <a href="#improve">پیشنهادات بهبود</a>
+      </nav>
+
+      <!-- نسخه اول -->
+      <section id="v1">
+        <h2><span class="num">✓</span> نسخهٔ اول — ساخته و آمادهٔ اجرا</h2>
+        <p class="sec-sub">وب‌اپ پایتون (Flask) برای اجرای لوکال روی رایانهٔ شما؛ سورس آن در گفت‌وگوی اصلی به‌صورت فایل فشرده تحویل داده شد.</p>
+        <div class="verdict">
+          <div class="big">v1</div>
+          <p><b>چرخهٔ کامل گفت‌وگو کار می‌کند:</b> ضبط از مرورگر ← شنیدن با Shenava ← مغز از راه گیت‌وی ← گفتن با Ava / Piper ← پخش پاسخ. تست واقعی مغز با ERNIE در ۱٫۴۳ ثانیه پاسخ داد و صدای Piper Mana در ۰٫۷۹ ثانیه ساخته شد (۵٫۰۵ ثانیه صوت).</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">چه چیزهایی در نسخهٔ اول هست؟</h3>
+          <ul class="tight">
+            <li><b>چرخهٔ گفت‌وگو:</b> نوبت‌دهی ساده، پاسخ‌های کوتاه فارسی (۱–۲ جمله)، اصلاح خودکار لغزش‌های شنوا («ضبدر» ← «ضربدر»، «تقسیم برای» ← «تقسیم بر»).</li>
+            <li><b>تنظیمات — ارائه‌دهنده و مدل دلخواه:</b> افزودن پروایدر (نام، نوع API/لوکال، آدرس پایه) و مدل (شناسهٔ مدل) و انتخاب مدل فعال؛ برای هر مرحله — شنیدن، فکرکردن، گفتن — جداگانه مسیر لوکال یا API انتخاب می‌شود.</li>
+            <li><b>بخش گیت‌وی:</b> زنجیرهٔ جایگزین مدل‌ها با ترتیب قابل تنظیم؛ همهٔ درخواست‌های مغز فقط از گیت‌وی عبور می‌کنند.</li>
+            <li><b>تعویض خودکار مدل هنگام اتمام سهمیه:</b> با خطای 429 یا تمام‌شدن سهمیه، گیت‌وی خودش به مدل بعدی زنجیره می‌رود، <b>خلاصهٔ مکالمه</b> را به مدل جدید می‌سپارد تا رشتهٔ گفت‌وگو گم نشود و رویداد تعویض در گزارش برنامه ثبت می‌شود. این رفتار با ۴ تست واحد پوشش داده شده و هر چهار تست قبول شدند.</li>
+            <li><b>توکن‌منیجر:</b> کلید API هر ارائه‌دهنده فقط در فایل <code class="ltr">.env</code> کنار برنامه نگه داشته می‌شود — هرگز داخل کد نیست؛ در صفحهٔ تنظیمات فقط به‌صورت پوشیده (چند حرف آخر) دیده می‌شود و امکان افزودن، جایگزینی و حذف کلید از همان‌جا هست.</li>
+            <li><b>نصب مدل‌ها داخل خود برنامه:</b> Shenava ،Ava و Piper از داخل محیط برنامه دانلود و آماده می‌شوند؛ نصب جداگانه و دستی وجود ندارد. اگر Ava روی سخت‌افزار سنگین بود، گفتن خودکار روی Piper می‌رود.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">اجرا روی رایانهٔ شما</h3>
+          <ul class="tight">
+            <li>فایل فشردهٔ سورس را باز کنید، داخل پوشه‌اش <code class="ltr">.env</code> را از روی نمونه بسازید و کلید OpenRouter را فقط در همان فایل بگذارید.</li>
+            <li>با دستور اجرای راهنما برنامه را بالا بیاورید و در مرورگر بازش کنید؛ اولین اجرا مدل‌های لازم را از داخل خود برنامه نصب می‌کند.</li>
+            <li>بررسی‌های انجام‌شده پیش از تحویل: همهٔ فایل‌های پایتون کامپایل شدند، سرور بالا آمد و صفحه‌ها پاسخ 200 دادند، فراخوانی واقعی مغز و ساخت صدای Piper سرتاسری تست شد.</li>
+            <li><b>صادقانه:</b> مسیر کامل صدا (میکروفون تا بلندگو) و سرعت و مصرف حافظهٔ Ava فقط در اولین اجرا روی سخت‌افزار خودتان اندازه‌گیری می‌شود؛ برای همین Piper جایگزین آماده و خودکار است.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ۱ هدف -->
+      <section id="goal">
+        <h2><span class="num">۱</span> هدف پروژه</h2>
+        <p class="sec-sub">این سیستم از دل پروژهٔ ماشین‌حساب گفتگویی بیرون آمد، اما هدفش عمومی‌تر از آن است.</p>
+        <div class="card">
+          <p>
+            ساختن یک <b>دستیار صوتی فارسیِ دوطرفه</b>: کاربر با صدای معمولی حرف می‌زند، سیستم گفتارش را به متن
+            تبدیل می‌کند، متن به یک مدل زبانی داده می‌شود و پاسخ متنی مدل با صدایی طبیعی به فارسی خوانده می‌شود —
+            یک مکالمهٔ کامل رفت‌وبرگشتی، نه فقط فرمان صوتی یک‌طرفه.
+          </p>
+          <ul class="tight">
+            <li><b>فارسیِ واقعی، نه ترجمه‌ای:</b> هم شنیدن و هم گفتن باید با مدل‌های فارسی انجام شود؛ طبیعی‌بودن صدای خروجی برای کاربر اولویت اول است.</li>
+            <li><b>هر مرحله، لوکال یا API — به انتخاب کاربر:</b> برای هر سه مرحلهٔ شنیدن، فکرکردن و گفتن جداگانه می‌شود انتخاب کرد که روی خود دستگاه انجام شود یا به یک API بیرونی سپرده شود؛ از حالت «همه‌چیز لوکال» تا «کل فرایند با API» و حالت میانیِ «شنیدن و گفتن لوکال، فکرکردن با API».</li>
+            <li><b>نصب مدل‌ها از داخل خود برنامه:</b> هیچ مدل یا موتوری جداگانه و دستی نصب نمی‌شود؛ برنامه مدل‌های لازم را در محیط خودش دانلود و آماده می‌کند و مدیریت مدل‌ها هم همان‌جا انجام می‌شود.</li>
+            <li><b>قابل حمل به سخت‌افزار کوچک:</b> طراحی از ابتدا طوری است که بعداً روی بردهایی در ردهٔ Raspberry Pi هم اجرا شود؛ نسخهٔ اول اما روی کامپیوتر شخصی است.</li>
+            <li><b>مغزِ قابل تعویض:</b> کاربر خودش پروایدر و مدل را انتخاب می‌کند و هر وقت خواست عوضشان می‌کند؛ سیستم به یک شرکت یا مدل خاص قفل نیست.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ۲ معماری -->
+      <section id="arch">
+        <h2><span class="num">۲</span> معماری سیستم</h2>
+        <p class="sec-sub">معماری آبشاری (Cascade): هر مرحله یک کار مشخص دارد و خروجی‌اش ورودی مرحلهٔ بعد است.</p>
+
+        <div class="pipe" role="img" aria-label="خط لوله: میکروفون، تشخیص سکوت و شنیدن با شنوا، مغز مدل زبانی، گفتن با آوا، بلندگو">
+          <div class="stage">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></div>
+            <div>
+              <h4>میکروفون و تشخیص سکوت</h4>
+              <p>ضبط صدا و تشخیص شروع و پایان صحبت با VAD در Sherpa-ONNX؛ مکث کاربر یعنی «حرفم تمام شد».</p>
+            </div>
+          </div>
+          <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></div>
+          <div class="stage">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h4l2-6 4 12 2-6h6"/></svg></div>
+            <div>
+              <h4>شنیدن — گفتار به متن</h4>
+              <p>در حالت لوکال: مدل Shenava روی Sherpa-ONNX روی خود دستگاه. در حالت API: سرویس گفتاربه‌متن بیرونی. انتخاب با تنظیمات برنامه است.</p>
+            </div>
+          </div>
+          <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></div>
+          <div class="stage">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 0-5 5c0 2 .8 3.1 1.6 4.2.7 1 1.4 1.9 1.4 3.3h4c0-1.4.7-2.3 1.4-3.3C16.2 11.1 17 10 17 8a5 5 0 0 0-5-5Z"/><path d="M10 20h4"/></svg></div>
+            <div>
+              <h4>مغز — مدل زبانی</h4>
+              <p>متن از راه گیت‌وی به مدل فعال می‌رسد: یا API (مثل OpenRouter) یا سرور لوکال روی همان کامپیوتر. پاسخ کوتاه و گفتاری برمی‌گردد؛ لوکال یا API بودنِ این مرحله مستقل از دو مرحلهٔ دیگر تنظیم می‌شود.</p>
+            </div>
+          </div>
+          <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></div>
+          <div class="stage">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg></div>
+            <div>
+              <h4>گفتن — متن به گفتار</h4>
+              <p>در حالت لوکال: مدل Ava-82M پاسخ را با صدای طبیعی فارسی می‌خواند و از بلندگو پخش می‌کند. در حالت API: سرویس متن‌به‌گفتار بیرونی. بعد از پخش، نوبت دوباره به کاربر می‌رسد.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-top:0">چطور کنار هم کار می‌کنند؟</h3>
+          <ul class="tight">
+            <li><b>وصل‌کننده:</b> یک برنامهٔ کوچک پایتون که این قطعات را به ترتیب صدا می‌زند و صدا و متن را بینشان جابه‌جا می‌کند.</li>
+            <li><b>نوبت‌دهی ساده در نسخهٔ اول:</b> سیستم اول کامل گوش می‌دهد، بعد جواب می‌دهد، بعد کامل می‌خواند؛ قطع‌کردن وسط حرف (Barge-in) مال نسخهٔ دوم است.</li>
+            <li><b>دستور گفتاری ثابت:</b> به مدل گفته می‌شود پاسخ‌ها کوتاه، فارسی و در حد یک‌دو جمله باشند تا مکالمه روان بماند و تأخیر کم شود.</li>
+            <li><b>لایهٔ تنظیمات:</b> پروایدر و مدل فعال از تنظیمات خوانده می‌شود، نه از داخل کد؛ پس تعویض مدل هر مرحله بدون دست‌کاری برنامه ممکن است.</li>
+            <li><b>لوکال یا API برای هر مرحله، جداگانه:</b> سه انتخاب مستقل برای شنیدن، مغز و گفتن. دو چیدمان پرکاربرد: «کل فرایند با API» برای دستگاه ضعیف یا راه‌اندازی سریع، و «شنیدن و گفتن لوکال + فکرکردن با API» برای تعادلِ سرعت، هزینه و حریم خصوصی؛ ترکیب‌های دیگر هم آزاد است.</li>
+            <li><b>نصب مدل‌ها داخل برنامه:</b> وقتی مرحله‌ای روی حالت لوکال گذاشته می‌شود، خود برنامه مدل لازمش (مثل Shenava یا Ava) را دانلود و در محیط خودش نصب و آماده می‌کند؛ کاربر با نصب جداگانه و دستیِ هیچ مدلی طرف نیست و وضعیت مدل‌ها از همان محیط برنامه دیده و مدیریت می‌شود.</li>
+            <li><b>چرا آبشاری و نه یک مدل صوتی یکپارچه؟</b> چون برای فارسی، مدل صوتی سرتاسری (صدا به صدا) لوکال و قابل اتکایی وجود ندارد؛ معماری آبشاری هم هر قطعه را جداگانه قابل تعویض و قابل تست می‌کند.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ۳ استک فنی -->
+      <section id="stack">
+        <h2><span class="num">۳</span> استک فنی</h2>
+        <p class="sec-sub">هر جزء دو مسیر دارد: لوکال (مدل روی دستگاه) یا API (سرویس بیرونی) — و انتخاب برای هر جزء جداگانه از تنظیمات برنامه انجام می‌شود.</p>
+        <div class="card" style="padding:6px 10px">
+          <table class="stack">
+            <thead>
+              <tr><th>جزء</th><th>انتخاب فعلی</th><th>توضیح</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>زبان و اجراکننده</td>
+                <td><b>Python</b></td>
+                <td>برنامهٔ اصلی سبک و تک‌فایلی؛ چسب بین همهٔ قطعات.</td>
+              </tr>
+              <tr>
+                <td>موتور استنتاج صوتی</td>
+                <td><b><span class="ltr">Sherpa-ONNX</span></b></td>
+                <td>اجرای سریع مدل‌های ONNX روی CPU؛ هم VAD و هم STT را پوشش می‌دهد و روی سخت‌افزار ضعیف هم کار می‌کند.</td>
+              </tr>
+              <tr>
+                <td>شنیدن (STT)</td>
+                <td><b>Shenava Koochik</b> ‏(۱۱۴M)</td>
+                <td>مسیر لوکال شنیدن: مدل فارسی شنوا برای کامپیوتر؛ برای سخت‌افزار ضعیف‌تر: Rizeh ‏(۳۲M) و Rizeh-Pizeh ‏(۶٫۹M). مسیر جایگزین: API گفتاربه‌متن بیرونی. ورودی استاندارد: WAV ‏۱۶kHz مونو.</td>
+              </tr>
+              <tr>
+                <td>گفتن (TTS)</td>
+                <td><b>Ava-82M</b></td>
+                <td>مسیر لوکال گفتن: فاین‌تیون فارسی Kokoro-82M؛ به‌خاطر طبیعی‌بودن صدا انتخاب شد. جایگزین سریع: Piper؛ نسخهٔ مخصوص برد: tiny-ava. مسیر جایگزین: API متن‌به‌گفتار بیرونی.</td>
+              </tr>
+              <tr>
+                <td>مغز (LLM) — حالت API</td>
+                <td><b>OpenRouter ← ERNIE 5.5 Flash</b></td>
+                <td>مدل رایگان و تست‌شده؛ گیت‌وی هنگام اتمام سهمیه یا خطای 429 خودش مدل جایگزین را امتحان می‌کند.</td>
+              </tr>
+              <tr>
+                <td>مغز (LLM) — حالت لوکال</td>
+                <td><b>سرور سازگار با <span class="ltr">OpenAI</span></b></td>
+                <td>مثل Ollama روی همان کامپیوتر؛ کاملاً آفلاین و خصوصی، ولی روی سخت‌افزار قدیمی کندتر و ضعیف‌تر از API.</td>
+              </tr>
+              <tr>
+                <td>تنظیمات</td>
+                <td><b>پروایدر و مدل دلخواه</b></td>
+                <td>افزودن پروایدر (نام، نوع API/لوکال، آدرس) و مدل (شناسه) از داخل برنامه؛ برای هر مرحله (شنیدن، مغز، گفتن) جداگانه می‌شود مسیر لوکال یا API و مدل فعال را انتخاب کرد؛ کلید API جدا از کد و در متغیر محیطی نگه داشته می‌شود.</td>
+              </tr>
+              <tr>
+                <td>نصب و مدیریت مدل‌ها</td>
+                <td><b>داخل خود برنامه</b></td>
+                <td>نصب جداگانه و دستی وجود ندارد؛ برنامه هنگام نیاز مدل هر مرحله را دانلود و در محیط خودش نصب می‌کند و دانلود، به‌روزرسانی و حذف مدل‌ها از همان‌جا مدیریت می‌شود.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ۴ نتایج تست‌ها -->
+      <section id="tests">
+        <h2><span class="num">۴</span> نتایج تست‌های انجام‌شده</h2>
+        <p class="sec-sub">دو قدم اول نقشهٔ راه با صدای واقعی کاربر و API واقعی سنجیده شده‌اند.</p>
+
+        <h3>تست شنیدن — Shenava روی شش جملهٔ ضبط‌شده</h3>
+        <div class="verdict">
+          <div class="big">۶ از ۶</div>
+          <p><b>اعداد در هر شش جمله درست شنیده شدند</b> — برای کاربردهایی مثل ماشین‌حساب، مهم‌ترین معیار همین بود. چهار جمله کلمه‌به‌کلمه دقیق بودند و دو جمله هرکدام یک لغزش کوچک داشتند که در لایهٔ پس‌پردازش قابل اصلاح است.</p>
+        </div>
+
+        <div class="sent">
+          <div class="row"><span class="tag ok">دقیق</span><span class="said">گفته شد: «سلام، امروز هوا چطور است؟»</span></div>
+          <div class="row"><span class="heard">شنید: «سلام امروز هوا چطور است»</span></div>
+        </div>
+        <div class="sent">
+          <div class="row"><span class="tag warn">یک لغزش</span><span class="said">گفته شد: «سه میلیون و دویست هزار ضربدر دو»</span></div>
+          <div class="row"><span class="heard">شنید: «سه میلیون و دویست هزار <span class="diff">ضبدر</span> دو»</span><span class="said">(عددها کامل و درست)</span></div>
+        </div>
+        <div class="sent">
+          <div class="row"><span class="tag ok">دقیق</span><span class="said">گفته شد: «بیست درصد از چهار میلیون چقدر می‌شود؟»</span></div>
+          <div class="row"><span class="heard">شنید: «بیست درصد از چهار میلیون چقدر می شود»</span></div>
+        </div>
+        <div class="sent">
+          <div class="row"><span class="tag ok">دقیق</span><span class="said">گفته شد: «یک میلیون و نیم به‌علاوهٔ دویست هزار»</span></div>
+          <div class="row"><span class="heard">شنید: «یک میلیون و نیم به علاوه دویست هزار»</span></div>
+        </div>
+        <div class="sent">
+          <div class="row"><span class="tag ok">دقیق</span><span class="said">گفته شد: «ساعت نه و نیم با من تماس بگیر»</span></div>
+          <div class="row"><span class="heard">شنید: «ساعت نه و نیم با من تماس بگیر»</span></div>
+        </div>
+        <div class="sent">
+          <div class="row"><span class="tag warn">یک لغزش</span><span class="said">گفته شد: «دویست و پنجاه هزار تومان تقسیم بر پنج»</span></div>
+          <div class="row"><span class="heard">شنید: «دویست و پنجاه هزار تومان تقسیم <span class="diff">برای</span> پنج»</span><span class="said">(عددها کامل و درست)</span></div>
+        </div>
+
+        <h3>تست مغز — سه مدل رایگان روی OpenRouter</h3>
+        <div class="model-test">
+          <div class="m">
+            <span class="badge main">مغز نسخهٔ اول</span>
+            <h4><span class="ltr">ERNIE 5.5 Flash</span></h4>
+            <p>هر دو سؤال تست را درست و کوتاه به فارسی جواب داد؛ محاسبه در ۵٫۷ ثانیه و سلام‌واحوال در ۱٫۷ ثانیه، با هزینهٔ صفر.</p>
+          </div>
+          <div class="m">
+            <span class="badge backup">فقط جایگزین</span>
+            <h4><span class="ltr">Gemma 4 31B</span></h4>
+            <p>ابتدا درست کار کرد، اما دو بار خطای 429 داد؛ سقف استفادهٔ رایگانش تنگ است و برای مغز اصلی قابل اتکا نیست.</p>
+          </div>
+          <div class="m">
+            <span class="badge no">کنار گذاشته شد</span>
+            <h4><span class="ltr">Nemotron Lightning</span></h4>
+            <p>فقط «فکر کرد» و هیچ متن پاسخی برنگرداند؛ مدل‌های استدلالی برای پاسخ گفتاری مناسب نیستند.</p>
+          </div>
+        </div>
+        <p style="margin-top:14px; color:var(--ink-2); font-size:15px">
+          دربارهٔ <b>Gemini</b>: از نظر کیفیت مکالمه احتمالاً از ERNIE قوی‌تر است و فارسی خوبی دارد، اما کلیدش از داخل ایران
+          به‌خاطر محدودیت منطقه‌ای AI Studio هنوز ساخته و تست نشده است. تصمیم فعلی: ERNIE مغز نسخهٔ اول می‌ماند؛
+          اگر کلید Gemini ساخته شود، همان سؤال‌های تست با هر دو مدل اجرا و با عدد مقایسه می‌شوند.
+        </p>
+      </section>
+
+      <!-- ۵ تصمیمات -->
+      <section id="decisions">
+        <h2><span class="num">۵</span> تصمیمات گرفته‌شده</h2>
+        <p class="sec-sub">تصمیم‌های کلیدی پروژه، به ترتیب شکل‌گیری — هرکدام با دلیلش.</p>
+        <ol class="decisions">
+          <li>
+            <h4>معماری آبشاری، نه مدل صوتی یکپارچه <span class="when">— ۱۰ آذر ۱۴۰۵</span></h4>
+            <p>خط لولهٔ STT ← مدل زبانی ← TTS انتخاب شد، چون مدل صوتی سرتاسریِ فارسیِ لوکال و قابل اتکایی وجود ندارد و معماری آبشاری امکان تست و تعویض جداگانهٔ هر قطعه را می‌دهد.</p>
+          </li>
+          <li>
+            <h4>شنیدن با Shenava روی Sherpa-ONNX <span class="when">— ۱۰ آذر ۱۴۰۵</span></h4>
+            <p>نقطهٔ شروع: نسخهٔ Koochik ‏(۱۱۴M) روی کامپیوتر برای دقت؛ نسخه‌های Rizeh و Rizeh-Pizeh برای وقتی سخت‌افزار ضعیف‌تر باشد. تست شش جمله این انتخاب را تأیید کرد.</p>
+          </li>
+          <li>
+            <h4>گفتن با Ava-82M، نه Piper <span class="when">— ۱۱ آذر ۱۴۰۵</span></h4>
+            <p>طبیعی‌بودن صدا اولویت اعلام‌شدهٔ کاربر است و Piper بیش از حد رباتیک ارزیابی شد؛ Ava-82M انتخاب اصلی شد و Piper فقط جایگزین سریع می‌ماند.</p>
+          </li>
+          <li>
+            <h4>نسخهٔ اول برای کامپیوتر؛ برد برای بعد <span class="when">— ۱۱ آذر ۱۴۰۵</span></h4>
+            <p>چون Ava سنگین‌تر از آن است که روی بردهای کوچک راحت اجرا شود، نسخهٔ اول PC است؛ نسخهٔ برد بعداً با tiny-ava یا Piper و Shenava Rizeh ساخته می‌شود. بردهای میکروکنترلری مثل ESP32 اصلاً توان اجرای این مدل‌ها را ندارند.</p>
+          </li>
+          <li>
+            <h4>مغز نسخهٔ اول: ERNIE 5.5 Flash از OpenRouter <span class="when">— ۱۲ آذر ۱۴۰۵</span></h4>
+            <p>بر اساس تست واقعی: پاسخ درست و کوتاه فارسی، سرعت قابل قبول و هزینهٔ صفر. Gemma جایگزین اضطراری است و مدل‌های استدلالی مثل Nemotron برای گفتار کنار گذاشته شدند.</p>
+          </li>
+          <li>
+            <h4>مغز دو‌مسیره: API یا لوکال، با پروایدر و مدل دلخواه <span class="when">— ۱۲ آذر ۱۴۰۵</span></h4>
+            <p>به درخواست کاربر، تنظیمات برنامه امکان افزودن پروایدر و مدل دلخواه و انتخاب بین مدل لوکال (سرور سازگار با OpenAI مثل Ollama) و API را می‌دهد. کلید API هرگز داخل کد نمی‌آید و در متغیر محیطی نگه داشته می‌شود.</p>
+          </li>
+          <li>
+            <h4>لوکال یا API برای هر مرحله، نه فقط مغز <span class="when">— ۱۲ آذر ۱۴۰۵</span></h4>
+            <p>به درخواست کاربر، انتخاب مسیر از «مغز» به هر سه مرحله گسترش یافت: شنیدن، فکرکردن و گفتن هرکدام مستقل می‌توانند لوکال باشند یا از API بیرونی بیایند — هم می‌شود کل فرایند را به API سپرد و هم شنیدن و گفتن را لوکال نگه داشت و فقط فکرکردن را به API داد.</p>
+          </li>
+          <li>
+            <h4>نصب مدل‌ها از داخل خود برنامه <span class="when">— ۱۲ آذر ۱۴۰۵</span></h4>
+            <p>به درخواست کاربر، هیچ مدلی جداگانه و دستی نصب نمی‌شود: برنامه مدل‌های لازم را در محیط خودش دانلود و نصب می‌کند و مدیریت مدل‌ها (دیدن وضعیت، به‌روزرسانی، حذف) هم از همان محیط برنامه انجام می‌شود. راهنمای نصب جداگانهٔ Ava با این تصمیم کنار رفت.</p>
+          </li>
+          <li>
+            <h4>گیت‌وی، توکن‌منیجر و تعویض خودکار مدل در نسخهٔ اول <span class="when">— ۱۲ آذر ۱۴۰۵</span></h4>
+            <p>به درخواست کاربر، تنظیمات نسخهٔ اول دو بخش تازه گرفت: گیت‌وی با زنجیرهٔ جایگزین که هنگام خطای 429 یا اتمام سهمیه خودش مدل را عوض می‌کند و خلاصهٔ مکالمه را به مدل بعدی می‌سپارد، و توکن‌منیجر که کلید هر ارائه‌دهنده را فقط در فایل ‎.env‎ نگه می‌دارد و در صفحه پوشیده نشان می‌دهد.</p>
+          </li>
+          <li>
+            <h4>نسخهٔ اول ساده نگه داشته می‌شود <span class="when">— ۱۰ آذر ۱۴۰۵</span></h4>
+            <p>نوبت‌دهی ساده، بدون قطع‌کردن وسط حرف و با پاسخ‌های کوتاه یک‌دو جمله‌ای؛ استریمینگ، Barge-in و حافظهٔ مکالمه آگاهانه به نسخهٔ دوم موکول شدند تا نسخهٔ اول زودتر به دست کاربر برسد.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ۶ نقشهٔ راه -->
+      <section id="roadmap">
+        <h2><span class="num">۶</span> نقشهٔ راه و وضعیت فعلی</h2>
+        <p class="sec-sub">قدم‌های نسخهٔ اول به ترتیب؛ هر چهار قدم انجام شده و نسخهٔ اول تحویل داده شده است.</p>
+        <div class="card">
+          <ul class="steps">
+            <li>
+              <span class="st-ic done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div>
+                <h4>قدم ۱ — تست شنیدن <span class="st-state done">· انجام شد</span></h4>
+                <p>Shenava نصب و روی شش جملهٔ واقعی کاربر آزمایش شد؛ اعداد ۶ از ۶ درست، نتیجه: قبول.</p>
+              </div>
+            </li>
+            <li>
+              <span class="st-ic done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div>
+                <h4>قدم ۲ — تست مغز (API) <span class="st-state done">· انجام شد</span></h4>
+                <p>سه مدل رایگان OpenRouter روی همان جمله‌های تست سنجیده شدند؛ ERNIE 5.5 Flash مغز نسخهٔ اول شد.</p>
+              </div>
+            </li>
+            <li>
+              <span class="st-ic done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div>
+                <h4>قدم ۳ — گفتن با Ava و Piper <span class="st-state done">· انجام شد</span></h4>
+                <p>مدل‌ها از داخل خود برنامه نصب می‌شوند؛ Piper Mana سرتاسری تست شد (ساخت صدا در ۰٫۷۹ ثانیه) و Ava صدای اصلی است با Piper به‌عنوان جایگزین خودکار.</p>
+              </div>
+            </li>
+            <li>
+              <span class="st-ic done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div>
+                <h4>قدم ۴ — ساخت نسخهٔ اول با گیت‌وی و توکن‌منیجر <span class="st-state done">· انجام شد</span></h4>
+                <p>وب‌اپ Flask کامل شد: چرخهٔ گفت‌وگو، تنظیمات پروایدر/مدل و لوکال/API برای هر مرحله، گیت‌وی با تعویض خودکار مدل هنگام 429 همراه با خلاصهٔ مکالمه (۴ تست واحد قبول)، و توکن‌منیجر با کلیدها فقط در ‎.env‎. سورس برای اجرای لوکال تحویل داده شد.</p>
+              </div>
+            </li>
+            <li>
+              <span class="st-ic next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg></span>
+              <div>
+                <h4>نسخهٔ دوم — مکالمهٔ روان‌تر <span class="st-state next">· آینده</span></h4>
+                <p>پخش جمله‌به‌جمله (Streaming)، قطع‌کردن وسط حرف (Barge-in)، حافظهٔ مکالمه و نسخهٔ برد با tiny-ava.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ۷ پیشنهادات بهبود -->
+      <section id="improve">
+        <h2><span class="num">۷</span> پیشنهادات بهبود</h2>
+        <p class="sec-sub">پیشنهادها بر اساس گلوگاه‌هایی که در تست‌ها دیده شد، با اولویت اجرایی.</p>
+        <div class="imps">
+          <div class="imp">
+            <h4>تعویض خودکار مدل هنگام اتمام سهمیه <span class="pri hi">انجام شد در v1</span></h4>
+            <p>در نسخهٔ اول پیاده‌سازی شد: گیت‌وی با خطای 429 خودش به مدل بعدی زنجیره می‌رود و خلاصهٔ مکالمه را با خودش می‌برد؛ رفتارش با ۴ تست واحد سنجیده شد. گام بعدی: نردبان کامل‌ترِ «رایگان ← پولی ارزان ← لوکال».</p>
+          </div>
+          <div class="imp">
+            <h4>پخش جمله‌به‌جمله به‌جای انتظار کامل <span class="pri hi">اولویت بالا</span></h4>
+            <p>بزرگ‌ترین عامل حس «کندی» دستیار صوتی، صبر تا کامل‌شدن پاسخ است. اگر هر جمله به‌محض آماده‌شدن به Ava داده شود، شنیدن پاسخ تقریباً هم‌زمان با تولیدش شروع می‌شود. (برنامهٔ نسخهٔ دوم)</p>
+          </div>
+          <div class="imp">
+            <h4>حافظهٔ مکالمه و خلاصهٔ زمینه <span class="pri md">اولویت متوسط</span></h4>
+            <p>الان هر نوبت مستقل است. نگه‌داشتن تاریخچهٔ کوتاه و — هنگام تعویض مدل — فرستادن خلاصهٔ زمینه به مدل بعدی، مکالمه را پیوسته می‌کند. این همان قابلیتی است که در پروژهٔ گیت‌وی مدل‌ها هم طراحی شده بود.</p>
+          </div>
+          <div class="imp">
+            <h4>قطع‌کردن وسط حرف (Barge-in) <span class="pri md">اولویت متوسط</span></h4>
+            <p>کاربر باید بتواند وسط خواندن پاسخ حرف بزند و پخش همان لحظه متوقف شود؛ نیازمند گوش‌دادن هم‌زمان با پخش و حذف اکوی بلندگو است. (برنامهٔ نسخهٔ دوم)</p>
+          </div>
+          <div class="imp">
+            <h4>پس‌پردازش اصلاح لغزش‌های شنوا <span class="pri md">اولویت متوسط</span></h4>
+            <p>دو لغزش تست («ضبدر»، «تقسیم برای») الگوی مشخص دارند. یک لایهٔ اصلاح سبک قبل از رسیدن متن به مدل — فرهنگ کوچکی از جایگزینی‌های رایج — دقت کاربردهای عددی مثل ماشین‌حساب را بالا می‌برد.</p>
+          </div>
+          <div class="imp">
+            <h4>مقابله با نویز محیط <span class="pri md">اولویت متوسط</span></h4>
+            <p>نویز پس‌زمینه در ضبط‌های تست محسوس بود. تنظیم آستانهٔ VAD، حذف نویز در ورودی و راهنمای کوتاه «۲ ثانیه سکوت اول ضبط» کیفیت شنیدن را در اتاق‌های معمولی بهتر می‌کند.</p>
+          </div>
+          <div class="imp">
+            <h4>پیش‌تنظیم آماده برای چیدمان هر مرحله <span class="pri md">اولویت متوسط</span></h4>
+            <p>حالا که هر مرحله جداگانه لوکال یا API می‌شود، دو دکمهٔ آماده — «همه با API» و «صدا لوکال، فکر با API» — راه‌اندازی را یک‌کلیکه می‌کند و لازم نیست هر بار هر سه مرحله دستی تنظیم شود.</p>
+          </div>
+          <div class="imp">
+            <h4>مقایسهٔ عددی Gemini با ERNIE <span class="pri lo">فرصتی</span></h4>
+            <p>اگر کلید Gemini از AI Studio ساخته شود، همان مجموعهٔ سؤال‌های تست با هر دو مدل اجرا شود و سرعت و کیفیت پاسخ کنار هم قرار گیرد تا انتخاب مغز بر اساس اندازه‌گیری باشد، نه حدس.</p>
+          </div>
+          <div class="imp">
+            <h4>داشبورد سنجش تأخیر و مصرف منابع <span class="pri lo">فرصتی</span></h4>
+            <p>ثبت زمان هر مرحله (شنیدن، مغز، گفتن) و مصرف RAM در هر مکالمه، گلوگاه واقعی را نشان می‌دهد و برای نسخهٔ برد — که منابعش محدود است — از همین حالا داده جمع می‌کند.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        گزارش پروژهٔ «گفت‌وگوی صوتی دوطرفه» — نسخهٔ اول (رایانه) ساخته و سورس آن برای اجرای لوکال تحویل داده شد؛ شامل گیت‌وی با تعویض خودکار مدل و توکن‌منیجر در تنظیمات.
+        نتایج بخش تست‌ها از اجرای واقعی روی صدای کاربر و API گرفته شده‌اند.
+      </footer>
+
+    </div>
+  </body>
+</html>

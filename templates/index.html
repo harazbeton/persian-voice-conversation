@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ویس — گفت‌وگوی صوتی</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container wide">
+  <header class="topbar">
+    <div class="title-wrap">
+      <h1>ویس</h1>
+      <p class="muted">یک دستیار صوتی فارسی — صحبت کن، پاسخ بگیر.</p>
+    </div>
+    <a class="back-link" href="/settings">⚙ تنظیمات</a>
+  </header>
+
+  <div id="install-banner" class="banner hidden">مدل‌های محلی نصب نشده‌اند؛ از تنظیمات نصب کنید.</div>
+  <div id="readiness-warning" class="banner warn hidden"></div>
+
+  <section class="card">
+    <div id="chat" class="chat"></div>
+  </section>
+
+  <section class="card">
+    <div class="mode-row">
+      <div class="segmented">
+        <label><input type="radio" name="voice-mode" value="push"> دکمه‌ای</label>
+        <label><input type="radio" name="voice-mode" value="call" checked> پیوسته</label>
+        <label><input type="radio" name="voice-mode" value="live"> زنده</label>
+      </div>
+      <div id="vad-tune" class="vad-tune hidden">
+        <span>حساسیت:</span>
+        <select id="vad-preset"></select>
+      </div>
+      <span id="call-state" class="chip"></span>
+    </div>
+
+    <div class="controls">
+      <button id="mic-btn" class="mic">🎤 حرف بزن</button>
+      <input type="text" id="text-input" placeholder="متن را تایپ کنید…">
+      <button id="send-btn">ارسال</button>
+    </div>
+
+    <div id="live-level" class="live-level hidden"><i></i></div>
+    <div id="live-rx" class="live-level hidden"><i></i></div>
+
+    <div id="hint" class="hint">دکمهٔ میکروفون را بزن، حرف بزن، دوباره بزن تا تمام شود. جواب جمله‌به‌جمله پخش می‌شود، لازم نیست تا آخرش صبر کنی.</div>
+  </section>
+
+  <section class="card">
+    <div id="status" class="status"></div>
+    <div id="perf" class="perf hidden"></div>
+  </section>
+
+  <audio id="player" preload="auto"></audio>
+</div>
+
+<script src="/static/vad.js"></script>
+<script src="/static/vad-acoustic.js"></script>
+<script src="/static/barge.js"></script>
+<script src="/static/audio-trim.js"></script>
+<script src="/static/live.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
