@@ -130,6 +130,12 @@ data/                   تاریخچه و صدای تولیدشده (در گیت
 
 ---
 
+## مستندات
+
+- [معماری هستهٔ صوتی فراگیر (Universal Voice Core)](docs/architecture-universal-voice-core.md) — طرح تبدیل پروژه به هستهٔ مشترک ویندوز/اندروید/وب با پروتکل، مؤلفه‌ها، ریسک‌ها و نقشهٔ راه.
+
+---
+
 ## امنیت
 
 - `.env`، `config.json.bak`، پوشه‌های `.venv/`، `models/` و `data/` در `.gitignore` هستند.
